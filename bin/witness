@@ -33,7 +33,7 @@ cmd="${1:-help}"; shift || true
 case "$cmd" in
   new)
     d="${1:?witness new DIR}"; mkdir -p "$d/steps" "$d/video"
-    [ -e "$d/tools" ] || ln -s "$S" "$d/tools"
+    [ -e "$d/tools" ] || [ -L "$d/tools" ] || ln -s "$S" "$d/tools"
     [ -f "$d/RUNLOG.md" ] || printf '# Run log\n\n%s  created with witness new\n' "$(date -Is)" > "$d/RUNLOG.md"
     echo "demo folder: $(cd "$d" && pwd)   next: mkdir $d/steps/00-title; DEMO=$d witness doctor" ;;
   doctor)   exec "$WITNESS_SKILL/doctor.sh" "$@" ;;
@@ -52,7 +52,7 @@ case "$cmd" in
       init)
         mkdir -p "$DEMO/anim/scenes" "$DEMO/anim/clips" "$DEMO/anim/ocr"
         cp -r "$S/anim/lib" "$S/anim/render.py" "$S/anim/make_video_anim.py" "$S/anim/ocr_lines.py" "$S/anim/timing" "$DEMO/anim/"
-        [ -e "$DEMO/tools" ] || ln -s "$S" "$DEMO/tools"
+        [ -e "$DEMO/tools" ] || [ -L "$DEMO/tools" ] || ln -s "$S" "$DEMO/tools"
         echo "animation kit in $DEMO/anim; example scenes: $WITNESS_SKILL/examples/*/anim-scenes/" ;;
       timing) exec "$DEMO/anim/timing/run.sh" ;;
       check)  for id in "$@"; do "$PY" "$DEMO/anim/render.py" "$id" --check; done ;;
