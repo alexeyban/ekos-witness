@@ -25,7 +25,7 @@ say() { printf '\033[1;36m==>\033[0m %s\n' "$*"; }
 missing=()
 for t in ffmpeg ffprobe python3 script; do command -v "$t" >/dev/null || missing+=("$t"); done
 [ "$TTS" = 1 ] && { command -v espeak-ng >/dev/null || missing+=("espeak-ng"); }
-fc-list 2>/dev/null | grep -qi "DejaVu Sans" || missing+=("fonts-dejavu-core")
+fc-list : family 2>/dev/null | grep -i "DejaVu Sans" >/dev/null || missing+=("fonts-dejavu-core")   # not grep -q: SIGPIPE + pipefail
 if [ ${#missing[@]} -gt 0 ]; then
   echo "missing system tools: ${missing[*]}" >&2
   echo "Debian/Ubuntu: sudo apt install ffmpeg espeak-ng fonts-dejavu-core fonts-ubuntu python3-venv util-linux" >&2
