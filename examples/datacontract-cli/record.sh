@@ -30,7 +30,7 @@ export WITNESS_PY="$(command -v "$WITNESS_PY")"
 export PATH="$DCV/bin:$PATH"        # so the commands read exactly as a user would type them
 
 "$WITNESS" new "$DEMO" >/dev/null
-mkdir -p "$DEMO/brand" && cp "$HERE/brand/spoken.tsv" "$DEMO/brand/"
+mkdir -p "$DEMO/brand" && cp "$HERE/brand/"* "$DEMO/brand/"
 WORK="$DEMO/work"; rm -rf "$WORK"; mkdir -p "$WORK"
 cp "$HERE/data/"*.py "$WORK/"
 cd "$WORK"
@@ -51,9 +51,13 @@ cap() {    # cap 'command' [term-shot options] — run it, keep its output, rend
     set -- "$@" --break "$(grep -n "$BREAK_AT" "$S/output-$N.txt" | head -1 | cut -d: -f1)"; fi
   "$WITNESS" term-shot "$S/output-$N.txt" "$cmd" "$S/shot-$N" "$@" | xargs -n1 basename >> "$S/shots.txt"
 }
-card() {   # card ID FILE
-  "$WITNESS" term-shot --card "$2" --card-out "$S/shot-1.png" >/dev/null; echo shot-1.png > "$S/shots.txt"
+card() {   # card ID FILE — rendered from its copy in the step, so the evidence holds no path outside $DEMO
   cp "$2" "$S/card.html"
+  "$WITNESS" term-shot --card "$S/card.html" --card-out "$S/shot-1.png" >/dev/null; echo shot-1.png > "$S/shots.txt"
+}
+weigh() {  # weigh W1 W2 … — time weights for the step's shots, in shots.txt order (presentation only)
+  [ "$(wc -l < "$S/shots.txt")" -eq $# ] || { echo "weigh: $# weights for $(wc -l < "$S/shots.txt") shots in $S" >&2; return; }
+  paste -d' ' "$S/shots.txt" <(printf '%s\n' "$@") > "$S/shots.tmp" && mv "$S/shots.tmp" "$S/shots.txt"
 }
 
 step 00-title "Data contracts, tested on real data"
@@ -66,11 +70,13 @@ cap "datacontract --version && head -6 orders.csv && wc -l orders.csv"
 step 02-import "Import a contract from the CSV"
 cap "datacontract import csv --source orders.csv --no-examples --output datacontract.yaml --id orders --owner sales-analytics"
 cap "cat datacontract.yaml"
+weigh 0.4 1.3 1.3
 
 step 03-tighten "Tighten it, then lint it"
 quiet "cp datacontract.yaml datacontract.imported.yaml && python3 tighten.py datacontract.yaml"
 cap "diff -u --color=always datacontract.imported.yaml datacontract.yaml"
 cap "datacontract lint datacontract.yaml"
+weigh 1.2 1.2 0.6
 
 step 04-test "Test the contract against the data"
 cap "datacontract test datacontract.yaml"
@@ -84,12 +90,18 @@ step 06-breaking "A breaking change, before it ships"
 quiet "python3 propose_v2.py datacontract.yaml datacontract-v2.yaml"
 cap "diff -u --color=always datacontract.yaml datacontract-v2.yaml"
 cap "datacontract breaking datacontract.yaml datacontract-v2.yaml 2>&1 | head -12"
+weigh 1.5 0.4 1.4
 
 step 07-export "Export to SQL and HTML"
 cap "datacontract export sql datacontract.yaml --dialect postgres"
 quiet "datacontract export html datacontract.yaml --output orders.html"
-"$WITNESS" web-shot "file://$WORK/orders.html" "$S/shot-2.png" >/dev/null && echo shot-2.png >> "$S/shots.txt"
-"$WITNESS" web-shot "file://$WORK/orders.html" "$S/shot-3.png" --scroll-to "Schema" >/dev/null && echo shot-3.png >> "$S/shots.txt"
+PORT=$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])')
+python3 -m http.server "$PORT" --bind 127.0.0.1 --directory "$WORK" >/dev/null 2>&1 & HTTPD=$!
+trap 'kill $HTTPD 2>/dev/null || true' EXIT
+for _ in $(seq 50); do curl -sf -o /dev/null "http://localhost:$PORT/orders.html" && break; sleep 0.1; done
+"$WITNESS" web-shot "http://localhost:$PORT/orders.html" "$S/shot-2.png" >/dev/null && echo shot-2.png >> "$S/shots.txt"
+"$WITNESS" web-shot "http://localhost:$PORT/orders.html" "$S/shot-3.png" --scroll-to "Schema" >/dev/null && echo shot-3.png >> "$S/shots.txt"
+kill $HTTPD 2>/dev/null || true
 
 # --- the recap card and a facts sheet, both built only from the captured outputs ------------------
 step 08-recap "What we saw"

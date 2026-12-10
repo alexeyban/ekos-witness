@@ -8,6 +8,8 @@
 
 The proof of concept was recorded in full while preparing this runbook (datacontract-cli 1.2.12, Python 3.11, Linux). Every result quoted below comes from that run. The voice used was a silent stand-in, so **re-record on your machine with the real voice** and check every number again against your own `FACTS.md`.
 
+A full recording with the real voice (Kokoro `am_michael`) is in [`recording/`](recording/): every step, its commands, outputs, shots with provenance, narration and audio, the review page (`recording/review.html`), the evidence manifest and bundle, subtitles, thumbnail and publishing texts (`recording/video/descriptions.md`). Only the MP4 is not in the repository; it is published on YouTube.
+
 ## 1. What is pinned
 
 | | |
