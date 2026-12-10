@@ -1,0 +1,65 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../lib/style.css">
+<!-- Reference scene from the EKOS "Ask your data" demo (Nov 2026; BRAND=ekos). Copy to $DEMO/anim/scenes/<step-id>.html and change paths, rects, cues and texts. -->
+<style>.out{position:absolute;width:300px;text-align:center}.out .lb{font-weight:900;font-size:34px;margin-top:10px}
+.stop{position:absolute;width:300px;text-align:center;translate:-50% 0}.stop .pin{width:84px;height:84px;margin:0 auto;border-radius:50%;border:6px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:40px;color:#1b2450}
+.stop .lb{font-weight:900;font-size:30px;margin-top:12px;line-height:1.1}</style></head><body>
+<div id="stage"></div>
+<script src="../lib/engine.js"></script><script src="../lib/icons.js"></script>
+<script>
+const st = E.$("#stage"), c = E.cue;
+const tType = c("type a business"), tDiff = c("the difference"), tGround = c("grounded in"), tLive = c("recorded live"), tFirst = c("first what");
+// A · what it is
+const A = E.el("div", "", null, st); Object.assign(A.style, { position: "absolute", inset: 0 }); E.show(A, 0, tDiff, { kind: "fade" });
+const t1 = E.el("div", "title-xl", "Ask your data", A); Object.assign(t1.style, { left: "150px", top: "110px", fontSize: "120px" }); E.show(t1, .2, 1e9, { kind: "pop" });
+const t2 = E.el("div", "label", "SQL and dashboards, answered from <span style='color:#5ee6c0'>EKOS</span>", A); Object.assign(t2.style, { left: "155px", top: "250px", textAlign: "left", fontSize: "44px" }); E.show(t2, .8, 1e9, { kind: "up" });
+E.sticker(A, "in our Apache Superset fork", 1180, 130, c("fork"), 1e9, { cls: "sky", size: 32, rot: 4 });
+const p = E.el("div", "", I.person(170), A); Object.assign(p.style, { position: "absolute", left: "150px", top: "470px" }); E.show(p, tType - .4, 1e9, { kind: "pop" });
+const b = E.el("div", "", I.bubble("<span id='qq'></span>", 520), A); Object.assign(b.style, { position: "absolute", left: "340px", top: "380px" }); E.show(b, tType, 1e9, { kind: "pop" });
+E.typeText(b.querySelector("#qq"), "What does Joe Block buy the most?", tType + .3, 22);
+const arrows = E.el("div", "", `<svg width="1920" height="1080"><path id="r1" d="M900 470 C1050 420 1100 360 1200 360" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="2 16"/>
+ <path id="r2" d="M900 500 C1050 520 1120 600 1200 620" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="2 16"/><path id="r3" d="M900 530 C1000 640 1060 820 1200 860" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="2 16"/></svg>`, A);
+Object.assign(arrows.style, { position: "absolute", left: 0, top: 0 });
+const outs = [["a checked SQL query", I.doc(110), c("checked sql"), 280], ["its rows", `<div style="background:#fff;border-radius:16px;padding:10px 14px;color:#1b2450;font-weight:900;font-size:26px;width:240px;margin:0 auto">Azalea Bush · 10</div>`, c("its rows"), 560], ["or a whole dashboard", I.chart(130), c("whole dashboard"), 760]];
+outs.forEach(([lb, ic, t0, y], i) => { const o = E.el("div", "out", `${ic}<div class="lb">${lb}</div>`, A); Object.assign(o.style, { left: "1240px", top: y - 60 + "px" }); E.show(o, t0, 1e9, { kind: "right", rot: [-3, 2, -2][i] });
+  const ar = arrows.querySelector("#r" + (i + 1)); E.add(t => { ar.style.opacity = E.prog(t, t0 - .3, .4); ar.style.strokeDashoffset = -t * 40; }); });
+// B · where the knowledge comes from
+const B = E.el("div", "", null, st); Object.assign(B.style, { position: "absolute", inset: 0 }); E.show(B, tDiff, tLive, { kind: "fade" });
+const hb = E.el("div", "title-xl", "The difference: <span style='color:#ffd166'>where the knowledge comes from</span>", B); Object.assign(hb.style, { left: "150px", top: "90px", fontSize: "60px" }); E.show(hb, tDiff, 1e9, { kind: "up" });
+const gb = E.el("div", "card", `<div style="filter:grayscale(1);opacity:.8">${I.mascot(150, "happy", "AI")}</div><div style="font-size:30px;font-weight:900;margin-top:6px">Other tools</div><div style="font-size:24px;font-weight:700;color:#4a5785">the model guesses the schema</div>`, B);
+Object.assign(gb.style, { left: "150px", top: "300px", width: "360px", textAlign: "center" }); E.show(gb, c("other text"), tGround, { kind: "left", rot: -3 });
+E.sticker(B, "?", 530, 250, c("other text") + .4, tGround, { cls: "coral", size: 70, rot: 12, wobble: 6 });
+// knowledge graph
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const N = 70, nodes = [...Array(N)].map(() => [700 + rnd() * 1100, 230 + rnd() * 700]);
+let svg = `<svg width="1920" height="1080">`; const edges = [];
+nodes.forEach((a, i) => { for (let k = 0; k < 2; k++) { const j = Math.floor(rnd() * N); edges.push([i, j]); } });
+edges.forEach(([i, j], k) => svg += `<line class="ed" x1="${nodes[i][0]}" y1="${nodes[i][1]}" x2="${nodes[j][0]}" y2="${nodes[j][1]}" stroke="rgba(106,183,255,.45)" stroke-width="3"/>`);
+nodes.forEach((n, i) => svg += `<circle class="nd" cx="${n[0]}" cy="${n[1]}" r="${6 + (i % 4) * 2}" fill="${["#5ee6c0", "#ffd166", "#b49bff", "#6ab7ff"][i % 4]}"/>`);
+const G = E.el("div", "", svg + `</svg>`, B); Object.assign(G.style, { position: "absolute", left: 0, top: 0 });
+const eds = G.querySelectorAll(".ed"), nds = G.querySelectorAll(".nd");
+E.add(t => { nds.forEach((n, i) => n.style.opacity = E.prog(t, tGround + i * .03, .3)); eds.forEach((e, i) => e.style.opacity = E.prog(t, c("objects") + i * .015, .3)); });
+const mm = E.el("div", "", I.mascot(260), B); Object.assign(mm.style, { position: "absolute", left: "1120px", top: "400px", zIndex: 5 }); E.show(mm, tGround, 1e9, { kind: "pop", wobble: 3 });
+E.sticker(B, "a compiler for enterprise knowledge", 150, 300, c("compiler"), 1e9, { cls: "teal", size: 36, rot: -2 });
+E.sticker(B, "iDempiere ERP project", 150, 400, c("here it holds", { fallback: c("compiler") + 1.5 }), 1e9, { cls: "white", size: 36, rot: 2 });
+const o1 = E.sticker(B, "<span id='n1'>0</span> objects", 150, 520, c("objects"), 1e9, { cls: "sun", size: 52, rot: -2 });
+const o2 = E.sticker(B, "<span id='n2'>0</span> relationships", 150, 640, c("relationships"), 1e9, { cls: "violet", size: 52, rot: 2 });
+E.count(o1.querySelector("#n1"), 156487, c("objects") - 1.6, 1.8); E.count(o2.querySelector("#n2"), 281840, c("relationships") - 1.2, 1.6);
+E.sticker(B, "each with its evidence", 150, 770, c("each with its"), 1e9, { cls: "teal", size: 40, rot: -2 });
+// C · agenda road
+const C = E.el("div", "", null, st); Object.assign(C.style, { position: "absolute", inset: 0 }); E.show(C, tLive, 1e9, { kind: "fade" });
+const hc = E.el("div", "title-xl", "Recorded live on Azure", C); Object.assign(hc.style, { left: "150px", top: "90px", fontSize: "70px" }); E.show(hc, tLive, 1e9, { kind: "up" });
+const live = E.sticker(C, "● LIVE", 1080, 90, tLive + .4, 1e9, { cls: "coral", size: 42, rot: -4 });
+E.add(t => { live.style.filter = `brightness(${1 + .25 * Math.sin(t * 6)})`; });
+const road = E.el("div", "", `<svg width="1920" height="1080"><path id="rd" d="M180 640 C380 440 560 840 760 640 S1140 440 1340 640 S1620 760 1760 600" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round" stroke-dasharray="1 0" opacity=".9"/></svg>`, C);
+Object.assign(road.style, { position: "absolute", left: 0, top: 0 });
+const rd = road.querySelector("#rd"); E.draw(rd, tFirst - .4, 9);
+const RL = rd.getTotalLength();
+const stops = [["What EKOS holds", tFirst, .02, "#5ee6c0"], ["3 questions, live", c("three questions"), .27, "#6ab7ff"], ["A request to delete", c("delete data"), .5, "#ff6b6b"],
+  ["A dashboard from 1 sentence", c("dashboard built"), .74, "#ffd166"], ["Recap", c("recap"), .98, "#b49bff"]];
+stops.forEach(([lb, t0, f, col], i) => { const pt = rd.getPointAtLength(RL * f);
+  const s = E.el("div", "stop", `<div class="pin" style="background:${col}">${i + 1}</div><div class="lb">${lb}</div>`, C);
+  Object.assign(s.style, { left: pt.x + "px", top: pt.y - 42 + "px" }); E.show(s, t0, 1e9, { kind: "pop" }); });
+const walker = E.el("div", "", I.mascot(130), C); Object.assign(walker.style, { position: "absolute", left: 0, top: 0, zIndex: 10 });
+E.add(t => { let f = stops[0][2]; stops.forEach(([, t0, fi], i) => { if (i) f = E.lerp(f, fi, E.prog(t, t0 - .4, 1, E.ease.inOut)); });
+  const pt = rd.getPointAtLength(RL * f); walker.style.transform = `translate(${pt.x - 65}px, ${pt.y - 230 - Math.abs(Math.sin(t * 7)) * 14}px)`; walker.style.opacity = t > tFirst - .2 ? 1 : 0; });
+</script></body></html>

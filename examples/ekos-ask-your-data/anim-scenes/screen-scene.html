@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../lib/style.css"></head><body>
+<!-- Reference scene from the EKOS "Ask your data" demo (Nov 2026; BRAND=ekos). Copy to $DEMO/anim/scenes/<step-id>.html and change paths, rects, cues and texts. -->
+<div id="stage"></div>
+<script src="../lib/engine.js"></script><script src="../lib/icons.js"></script><script src="../lib/screen.js"></script>
+<script>
+const c = E.cue, P = "../../steps/03-ask-joe-block/";
+const tAsk = c("we ask"), tWhile = c("while"), tAns = c("the answer"), tWrote = c("wrote one select"),
+      tPanel = c("panel shows"), tCheck = c("superset read the schema"), tLog = c("the log at the bottom"), tOwner = c("as the owner");
+Scr.shots([{ src: P + "shot-1-question.png", t: 0 }, { src: P + "shot-2-live.png", t: tWhile - .3 }, { src: P + "shot-3-answer.png", t: tAns - .4 },
+  { src: P + "shot-4-ekos.png", t: tPanel - .4 }, { src: P + "shot-5-answered.png", t: tLog - .4 }]);
+const R = {
+  input: [250, 95, 1690, 450], log2: [260, 380, 1660, 760], ans: [255, 430, 1670, 620], panel: [270, 490, 1340, 1015],
+  log5: [262, 520, 1660, 1005], owner: [270, 380, 1000, 520] };
+Scr.camera([{ t: 0, r: null }, { t: tAsk - .8, r: R.input }, { t: tWhile, r: R.log2 }, { t: tAns - .3, r: R.ans },
+  { t: tPanel - .3, r: R.panel }, { t: tLog - .3, r: R.log5 }, { t: tOwner - .2, r: R.owner, d: 1.0 }, { t: E.S.total - 3, r: null, d: 2 }]);
+// 1 · the question, typed live
+const kEnd = Scr.typeQuestion("What does Joe Block buy the most?", tAsk - .2, tAsk + .4, 32);
+Scr.note([1500, 272, 1600, 306], "Enter ⏎", kEnd, tWhile, { cls: "white", side: "below", gap: 30, dx: -60, rot: 4, size: 30 });
+E.sticker(Scr.hud, "Just ask in plain words", 960, 860, tAsk + .6, tWhile, { anchor: "center", cls: "teal", size: 44 });
+// 2 · EKOS at work: the live log
+const rows2 = [[275, 522, 1640, 568, c("connects")], [275, 570, 1640, 642, c("lists the tools")], [275, 645, 1640, 742, c("hands the question")]];
+rows2.forEach(([a, b, d, e, t0], i) => Scr.ring([a, b, d, e], t0, i < 2 ? rows2[i + 1][4] : tAns - .4, ["#6ab7ff", "#b49bff", "#ffd166"][i]));
+E.sticker(Scr.hud, "Live: EKOS is working…", 960, 70, tWhile + .4, tAns - .4, { anchor: "center", cls: "sky", size: 44 });
+Scr.note([900, 742, 1640, 742], "+ only the 25 allowed tables", c("together with"), tAns - .4, { side: "below", cls: "white", rot: 3 });
+// 3 · the answer
+Scr.spot([775, 552, 1405, 606], tAns + .2, tWrote + 1.5, { color: "#ffd166" });
+E.confetti(Scr.hud, 1100, 520, c("azalea") + .2, 90);
+E.sticker(Scr.hud, "Azalea Bush · 10 units 🌸".replace(" 🌸", ""), 960, 170, c("azalea"), tPanel - .5, { anchor: "center", cls: "teal", size: 64, rot: -3 });
+Scr.ring([288, 498, 1648, 532], tWrote, tPanel - .4, "#b49bff");
+const chain = [["business partner", c("business partner")], ["order", c("order", { after: c("business partner") + .3 })], ["order line", c("order line")], ["product", c("product", { after: c("order line") })]];
+chain.forEach(([txt, t0], i) => E.sticker(Scr.hud, (i ? "→ " : "") + txt, 250 + i * 380, 860, t0, tPanel - .4, { cls: ["sky", "violet", "sky", "violet"][i], size: 36, rot: i % 2 ? 2 : -2 }));
+E.sticker(Scr.hud, "sales orders only", 1500, 760, c("filtered"), tPanel - .4, { cls: "white", size: 32, rot: 4 });
+// 4 · From EKOS: where it came from
+Scr.spot([322, 552, 1325, 762], c("each table"), c("foreign key"), { color: "#5ee6c0" });
+Scr.note([322, 552, 1325, 762], "ledger id = EKOS's ID card for the table", c("ledger"), c("foreign key"), { side: "above", gap: 18, cls: "white", size: 32 });
+Scr.note([322, 552, 1325, 762], "evidence = exactly where it was found", c("evidence"), c("foreign key"), { side: "below", gap: 18, cls: "teal", size: 32, rot: 2 });
+Scr.spot([322, 806, 900, 1006], c("foreign key"), tLog - .4, { color: "#b49bff" });
+Scr.note([900, 806, 900, 1006], "7 joins EKOS already knows", c("foreign key") + .3, tLog - .4, { side: "right", cls: "violet", size: 38 });
+E.sticker(Scr.hud, "✓ every table and column checked before it runs".replace("✓ ", ""), 960, 120, tCheck, tLog - .4, { anchor: "center", cls: "teal", size: 40 });
+const sh = E.el("div", "", I.shield(130), Scr.hud); Object.assign(sh.style, { position: "absolute", left: "1700px", top: "40px" }); E.show(sh, tCheck + .2, tLog - .4, { kind: "pop", wobble: 4 });
+// 5 · the step log
+const rows5 = [[275, 585, 1640, 632], [275, 634, 1640, 672], [275, 682, 1640, 830], [275, 832, 1640, 898], [275, 902, 1640, 1000]];
+const tFive = c("five steps", { fallback: tLog + 1.5 });
+rows5.forEach((r, i) => Scr.ring(r, tFive + i * .3, i === 4 ? tOwner - .3 : tFive + 1.9 + i * .1, i === 4 ? "#ffd166" : "#6ab7ff"));
+E.sticker(Scr.hud, "5 steps · 4 seconds", 1360, 50, tFive, tOwner - .3, { cls: "sun", size: 48, rot: 3 });
+Scr.note([275, 902, 1640, 1000], "read-only run on the database", c("last one"), tOwner - .3, { side: "above", gap: 16, dx: 700, cls: "white", size: 34 });
+// 6 · owner, no limit
+Scr.spot([288, 440, 790, 470], tOwner + .6, E.S.total - 2.5, { color: "#5ee6c0" });
+Scr.note([288, 440, 790, 470], "owner: no limit", tOwner + .9, E.S.total - 2.5, { side: "right", cls: "teal", size: 40 });
+</script></body></html>

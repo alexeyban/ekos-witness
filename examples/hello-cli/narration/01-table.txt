@@ -1,0 +1,1 @@
+We sort a small file of three cities by its second column, largest number first. Belgrade comes out on top, on the highlighted line, with one million, one hundred and ninety seven thousand, seven hundred and fourteen. Novi Sad and Nis follow. Nothing here is mocked: the shot shows the command as typed and the output as printed.

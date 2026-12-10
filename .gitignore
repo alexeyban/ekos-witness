@@ -1,0 +1,6 @@
+config.env
+__pycache__/
+*.pyc
+scripts/anim/lib/fonts/
+# demo output, if you record inside the repo
+examples/*/demo/

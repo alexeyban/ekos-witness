@@ -1,0 +1,1 @@
+This is the smallest complete demo this kit can make. We run two real commands, show exactly what they print, and talk over it with a synthetic voice. First, we sort a small file. Then, a sum we can check in our heads.

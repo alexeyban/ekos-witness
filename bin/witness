@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# witness — EKOS Witness: demo videos you can audit. One entry point for the scripts (and the Docker image).
+#
+#   witness new DIR                             scaffold a demo folder (steps/, RUNLOG.md, tools → scripts/)
+#   witness doctor                              check ffmpeg filters, fonts, browsers, TTS, Whisper
+#   witness brand                               print the merged brand ($BRAND, $DEMO/brand)
+#   witness run STEP OUT 'command'              run a command in a pty, keep its output (capture on the host)
+#   witness term-shot OUT.txt 'cmd' PREFIX [opts] terminal output → 1920x1080 PNGs
+#   witness web-shot URL OUT.png [opts]         browser screenshot
+#   witness narrate STEP                        narration.txt → narration.wav (prints duration and wpm)
+#   witness review                              manifest.json + evidence.json/.md + review.html
+#   witness evidence [--verify]                 (re)write the evidence manifest, or check nothing changed since
+#   witness pack OUT.tar.gz                     evidence bundle (commands, outputs, shots, hashes) to publish with the video
+#   witness build [make_video opts]             review.html → video/<name>.mp4 + .srt
+#   witness anim init                           copy the animation kit into $DEMO/anim
+#   witness anim timing                         Whisper word times for every step
+#   witness anim check|render|still ID… [opts]  layout check / render a scene / stills (--frames-at)
+#   witness anim build [opts]                   animated cut → video/<name>.mp4
+#
+# All commands work on $DEMO (default: the current folder).
+set -euo pipefail
+WITNESS_SKILL="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
+export WITNESS_SKILL
+# shellcheck source=/dev/null
+[ -f "$WITNESS_SKILL/config.env" ] && . "$WITNESS_SKILL/config.env"
+export WITNESS_HOME="${WITNESS_HOME:-$HOME/.local/share/ekos-witness}"
+export DEMO="$(cd "${DEMO:-.}" 2>/dev/null && pwd || echo "${DEMO:-.}")"
+S="$WITNESS_SKILL/scripts"
+PY="${WITNESS_PY:-$WITNESS_HOME/venv/bin/python}"
+[ -x "$PY" ] || PY=python3
+
+cmd="${1:-help}"; shift || true
+case "$cmd" in
+  new)
+    d="${1:?witness new DIR}"; mkdir -p "$d/steps" "$d/video"
+    [ -e "$d/tools" ] || ln -s "$S" "$d/tools"
+    [ -f "$d/RUNLOG.md" ] || printf '# Run log\n\n%s  created with witness new\n' "$(date -Is)" > "$d/RUNLOG.md"
+    echo "demo folder: $(cd "$d" && pwd)   next: mkdir $d/steps/00-title; DEMO=$d witness doctor" ;;
+  doctor)   exec "$WITNESS_SKILL/doctor.sh" "$@" ;;
+  brand)    exec python3 "$S/brand.py" ;;
+  run)      exec "$S/run.sh" "$@" ;;
+  term-shot) exec "$PY" "$S/term_shot.py" "$@" ;;
+  web-shot) exec "$PY" "$S/web_shot.py" "$@" ;;
+  narrate)  exec "$S/narrate.sh" "$@" ;;
+  review)   python3 "$S/manifest.py" && python3 "$S/evidence.py" && exec python3 "$S/review.py" ;;
+  evidence) exec python3 "$S/evidence.py" "$@" ;;
+  pack)     exec python3 "$S/evidence.py" --pack "${1:?witness pack OUT.tar.gz}" ;;
+  build)    exec python3 "$S/make_video.py" "$@" ;;
+  anim)
+    sub="${1:-}"; shift || true
+    case "$sub" in
+      init)
+        mkdir -p "$DEMO/anim/scenes" "$DEMO/anim/clips" "$DEMO/anim/ocr"
+        cp -r "$S/anim/lib" "$S/anim/render.py" "$S/anim/make_video_anim.py" "$S/anim/ocr_lines.py" "$S/anim/timing" "$DEMO/anim/"
+        [ -e "$DEMO/tools" ] || ln -s "$S" "$DEMO/tools"
+        echo "animation kit in $DEMO/anim; example scenes: $WITNESS_SKILL/examples/*/anim-scenes/" ;;
+      timing) exec "$DEMO/anim/timing/run.sh" ;;
+      check)  for id in "$@"; do "$PY" "$DEMO/anim/render.py" "$id" --check; done ;;
+      render) exec "$PY" "$DEMO/anim/render.py" "$@" ;;
+      still)  exec "$PY" "$DEMO/anim/render.py" "$@" ;;
+      build)  exec python3 "$DEMO/anim/make_video_anim.py" "$@" ;;
+      *) echo "witness anim init|timing|check|render|still|build" >&2; exit 2 ;;
+    esac ;;
+  help|-h|--help) sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) echo "unknown command: $cmd (witness help)" >&2; exit 2 ;;
+esac

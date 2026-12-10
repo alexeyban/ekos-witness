@@ -1,0 +1,10 @@
+{
+ "_doc": "Words Kokoro should not spell out or guess. Phonemes in misaki's alphabet (Kokoro's G2P): ˈ stress, A = 'ay' (eɪ), I = 'eye' (aɪ), O = 'oh' (oʊ), W = 'ow' (aʊ), Y = 'oy' (ɔɪ). Check one with: kokoro_tts.py --show 'text'. Matched as whole words, case-sensitive.",
+ "Trino": "tɹˈinO",
+ "Talend": "tˈælɛnd",
+ "Talend's": "tˈælɛndz",
+ "SPARQL": "spˈɑɹkᵊl",
+ "JSON-LD": "ʤˈAsᵊn ˌɛlˈdi",
+ "TriG": "tɹˈɪɡ",
+ "N-Quads": "ˈɛn kwˈɑdz"
+}

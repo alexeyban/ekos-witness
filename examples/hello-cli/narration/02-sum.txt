@@ -1,0 +1,1 @@
+Now we ask Python for the sum of the numbers from one to one hundred. It prints five thousand and fifty. That is the whole demo: two commands, two outputs, and a voice that only says what the screen shows.

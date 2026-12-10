@@ -1,0 +1,30 @@
+/* Fonts: fonts.css loads Nunito + JetBrains Mono from Google Fonts; setup.sh --offline-fonts replaces it with local files.
+   Palette overrides: brand.css (injected after this file by render.py). */
+@import url('fonts.css');
+:root { --bg1:#0f1730; --bg2:#1d2a5c; --teal:#5ee6c0; --sun:#ffd166; --coral:#ff6b6b; --sky:#6ab7ff; --violet:#b49bff; --ink:#1b2450; --white:#fff; }
+* { box-sizing: border-box; }
+html, body { margin:0; width:1920px; height:1080px; overflow:hidden; font-family:'Nunito',sans-serif; color:#fff;
+  background: radial-gradient(1400px 900px at 30% 20%, #26357a 0%, var(--bg1) 70%); }
+#stage { position:absolute; inset:0; overflow:hidden; }
+#cam { position:absolute; left:0; top:0; width:1920px; height:1080px; transform-origin:0 0; }
+.shot { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+#ov, #hud { position:absolute; left:0; top:0; width:1920px; height:1080px; pointer-events:none; }
+.spot { position:absolute; border:4px solid var(--sun); border-radius:16px; }
+.ring { position:absolute; border:6px solid var(--coral); border-radius:18px; }
+.cursor { position:absolute; left:0; top:0; z-index:50; filter: drop-shadow(0 4px 6px rgba(0,0,0,.4)); }
+.ripple { position:absolute; width:80px; height:80px; border-radius:50%; border:5px solid var(--sun); z-index:49; }
+.conf { position:absolute; left:0; top:0; border-radius:2px; z-index:60; }
+.sticker { position:absolute; z-index:40; padding:14px 26px; border-radius:22px; background:var(--sun); color:var(--ink);
+  font-weight:900; font-size:34px; line-height:1.15; border:4px solid #fff; box-shadow:0 10px 0 rgba(0,0,0,.18), 0 18px 40px rgba(0,0,0,.35);
+  white-space:nowrap; transform-origin:center; }
+.sticker small { display:block; font-weight:700; font-size:.62em; opacity:.85; }
+.sticker.teal { background:var(--teal); } .sticker.coral { background:var(--coral); color:#fff; } .sticker.sky { background:var(--sky); }
+.sticker.violet { background:var(--violet); } .sticker.white { background:#fff; border-color:var(--sun); } .sticker.ink { background:var(--ink); color:#fff; border-color:var(--teal); }
+.caret { color: var(--sky); font-weight:400; }
+.mono { font-family:'JetBrains Mono',monospace; }
+.typer { position:absolute; background:#fff; color:#1f1f1f; font-family: Inter, 'Helvetica Neue', Arial, sans-serif; font-size:19px; line-height:26px; white-space:nowrap; }
+.card { position:absolute; background:#fff; color:var(--ink); border-radius:28px; padding:28px 34px; box-shadow:0 14px 0 rgba(0,0,0,.18), 0 30px 60px rgba(0,0,0,.35); }
+.chip { display:inline-block; padding:8px 20px; border-radius:999px; font-weight:800; font-size:28px; }
+.title-xl { position:absolute; font-weight:900; font-size:96px; letter-spacing:-2px; line-height:1; }
+.label { position:absolute; font-weight:800; font-size:30px; text-align:center; }
+svg text { font-family:'Nunito',sans-serif; }

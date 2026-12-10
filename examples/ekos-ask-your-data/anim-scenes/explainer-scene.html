@@ -1,0 +1,67 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../lib/style.css">
+<!-- Reference scene from the EKOS "Ask your data" demo (Nov 2026; BRAND=ekos). Copy to $DEMO/anim/scenes/<step-id>.html and change paths, rects, cues and texts. -->
+<style>
+.stn { position:absolute; width:250px; text-align:center; }
+.dot { width:150px; height:150px; margin:0 auto; border-radius:50%; border:6px solid #fff; display:flex; align-items:center; justify-content:center; font-size:64px; font-weight:900; color:#1b2450; }
+.stn .nm { font-size:30px; font-weight:900; margin-top:16px; line-height:1.1; }
+.stn .ms { font-size:34px; font-weight:900; color:#ffd166; margin-top:8px; font-family:'JetBrains Mono',monospace; }
+.gcard { position:absolute; width:800px; height:350px; background:#fff; color:#1b2450; border-radius:30px; padding:26px 32px 26px 170px; box-shadow:0 14px 0 rgba(0,0,0,.2); }
+.gcard h3 { margin:0 0 10px; font-size:42px; font-weight:900; }
+.gcard .b { font-size:29px; font-weight:800; margin:8px 0; }
+.gcard .ic { position:absolute; left:28px; top:34px; }
+</style></head><body>
+<div id="stage"></div>
+<script src="../lib/engine.js"></script><script src="../lib/icons.js"></script>
+<script>
+const st = E.$("#stage"), c = E.cue;
+const tGuard = c("guardrails stack");
+const h = E.el("div", "title-xl", "One question, step by step", st); Object.assign(h.style, { left: "150px", top: "90px", fontSize: "76px" });
+E.show(h, .4, tGuard, { kind: "up" });
+const q = E.el("div", "", I.bubble("What does Joe Block buy the most?", 640), st); Object.assign(q.style, { position: "absolute", left: "150px", top: "200px" });
+E.show(q, 1.0, tGuard, { kind: "pop" });
+// track
+const svg = E.el("div", "", `<svg width="1920" height="1080"><path id="trk" d="M150 560 H1770" stroke="rgba(255,255,255,.25)" stroke-width="16" stroke-linecap="round" fill="none"/><path id="trk2" d="M150 560 H1770" stroke="#5ee6c0" stroke-width="16" stroke-linecap="round" fill="none"/></svg>`, st);
+Object.assign(svg.style, { position: "absolute", left: 0, top: 0 }); E.show(svg, 1.2, tGuard, { kind: "fade" });
+const S5 = [["Connect", "345 ms", c("opens"), "#6ab7ff", "1"], ["List tools", "1,774 ms", c("lists the tools"), "#b49bff", "2"],
+  ["EKOS agent writes the SQL", "1,097 ms", c("works with the model"), "#5ee6c0", "3"], ["Read 4 tables' schema", "638 ms", c("reads the schema"), "#ffd166", "4"],
+  ["Run 1 read-only SELECT", "136 ms", c("runs one checked"), "#ff8fa3", "5"]];
+const trk2 = svg.querySelector("#trk2"); const L = 1620; trk2.style.strokeDasharray = L;
+const xs = S5.map((_, i) => 150 + 105 + i * 345);
+S5.forEach(([nm, ms, t0, col, n], i) => {
+  const s = E.el("div", "stn", `<div class="dot" style="background:${col}">${n}</div><div class="nm">${nm}</div><div class="ms"></div>`, st);
+  Object.assign(s.style, { left: xs[i] - 125 + "px", top: "485px" });
+  E.show(s, t0 - .2, tGuard, { kind: "pop" });
+  const msn = parseInt(ms.replace(",", "")), msel = s.querySelector(".ms");
+  E.add(t => { const p = E.prog(t, t0 + .3, 1.1, E.ease.out); msel.textContent = t > t0 + .3 ? Math.round(msn * p).toLocaleString("en-US") + " ms" : ""; });
+});
+E.add(t => { let x = 0; S5.forEach(([, , t0], i) => { const p = E.prog(t, t0 - .6, .7, E.ease.inOut); if (p > 0) x = Math.max(x, (xs[i] - 150) * p + (i ? (xs[i - 1] - 150) * (1 - p) : 0)); }); trk2.style.strokeDashoffset = L - x; });
+// travelling question token
+const tok = E.el("div", "", `<div style="width:64px;height:64px;border-radius:50%;background:#fff;border:6px solid #ffd166;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:36px;color:#1b2450">?</div>`, st);
+Object.assign(tok.style, { position: "absolute", left: "0", top: "0", zIndex: 30 });
+E.add(t => { let x = xs[0]; S5.forEach(([, , t0], i) => { if (i) x = E.lerp(x, xs[i], E.prog(t, t0 - .6, .7, E.ease.inOut)); });
+  const hop = S5.reduce((a, [, , t0]) => a + Math.sin(Math.PI * E.prog(t, t0 - .6, .7, E.ease.lin)) * 60, 0);
+  tok.style.transform = `translate(${x - 38}px, ${560 - 38 - 140 - hop}px)`; tok.style.opacity = t > S5[0][2] - .5 && t < tGuard ? 1 : 0; });
+// the agent's loop under station 3
+const loop = [["drafts", c("drafts")], ["lints against the schema", c("links it")], ["revises", c("revises")]];
+loop.forEach(([txt, t0], i) => E.sticker(st, (i ? "→ " : "") + txt, [560, 790, 1320][i], 800, t0, S5[3][2] - .3, { cls: ["white", "sky", "white"][i], size: 34, rot: [-3, 2, -2][i] }));
+E.sticker(st, "writes data? → refused", 760, 900, c("would change data"), S5[3][2] - .3, { cls: "coral", size: 38, rot: 2, wobble: 2 });
+E.sticker(st, "only the 4 tables it uses", 1180, 800, S5[3][2] + .2, S5[4][2] - .3, { cls: "sun", size: 34, rot: -2 });
+const ans = E.sticker(st, "Azalea Bush · 10 units", 1500, 210, c("azalea"), tGuard, { cls: "teal", size: 52, rot: 4, anchor: "center" });
+E.confetti(st, 1500, 220, c("azalea") + .2, 90);
+// guardrails
+const h2 = E.el("div", "title-xl", "Locks that stack up", st); Object.assign(h2.style, { left: "150px", top: "70px", fontSize: "76px" });
+E.show(h2, tGuard, 1e9, { kind: "up" });
+const G = [["What can be asked", c("what can be asked"), [["only 25 tables", c("limited to")], ["the model never sees row values", c("never sees")]]],
+  ["What can run", c("what can run"), [["one read-only SELECT", c("one read-only", { after: tGuard })], ["EKOS refuses any write", c("refused by")], ["Superset checks it again", c("checked again")], ["read-only database role", c("database role")]]],
+  ["Who asks", c("who asks"), [["known from the sign-in", c("from the sign")], ["daily limits per person", c("daily limits")]]],
+  ["You can check everything", c("everything can be checked"), [["tables, ledger ids, evidence, joins", c("ledger ids", { after: tGuard })], ["the full step log", c("full step log")]]]];
+G.forEach(([title, t0, bullets], i) => {
+  const x = 150 + (i % 2) * 840, y = 210 + Math.floor(i / 2) * 400;
+  const k = E.el("div", "gcard", `<div class="ic"></div><h3>${title}</h3>` + bullets.map(b => `<div class="b">• ${b[0]}</div>`).join(""), st);
+  Object.assign(k.style, { left: x + "px", top: y + "px" });
+  E.show(k, t0, 1e9, { kind: "up", rot: [-1.5, 1, 1.2, -1][i] });
+  const ic = k.querySelector(".ic"); const tClose = bullets.at(-1)[1] + .5;
+  E.add(t => { ic.innerHTML = I.lock(120, ["#6ab7ff", "#ff6b6b", "#b49bff", "#5ee6c0"][i], 1 - E.prog(t, tClose, .35, E.ease.back)); });
+  [...k.querySelectorAll(".b")].forEach((b, j) => E.show(b, bullets[j][1], 1e9, { kind: "left", d: .45 }));
+});
+</script></body></html>

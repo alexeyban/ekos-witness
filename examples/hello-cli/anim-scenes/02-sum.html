@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../lib/style.css"></head><body>
+<div id="stage"></div>
+<script src="../lib/engine.js"></script><script src="../lib/icons.js"></script><script src="../lib/screen.js"></script>
+<script>
+const c = E.cue, P = "../../steps/02-sum/";
+const tAsk = c("we ask"), tPrints = c("it prints"), tWhole = c("the whole demo");
+Scr.shots([{ src: P + "shot-1.png", t: 0 }]);
+Scr.camera([{ t: 0, r: null }, { t: tPrints - .3, r: [0, 40, 960, 580] }, { t: tWhole, r: null }]);
+Scr.note([60, 135, 140, 165], "the real output", tPrints + .3, tWhole, { cls: "teal", side: "right", rot: -3 });
+const m = E.el("div", "", I.mascot(220), document.body); Object.assign(m.style, { position: "absolute", left: "1560px", top: "640px", zIndex: 5 });
+E.show(m, tWhole, 1e9, { kind: "up", wobble: 2 });
+const big = E.el("div", "title-xl", "", document.body); Object.assign(big.style, { left: "1100px", top: "300px", color: "#ffd166" });
+E.count(big, 5050, tPrints + .4, 1.4); E.show(big, tPrints + .2, tWhole);
+(() => { const l = E.el("div","label","sum of 1 … 100",document.body); Object.assign(l.style,{left:"1110px",top:"420px"}); E.show(l, tPrints + .2, tWhole); })();
+</script></body></html>

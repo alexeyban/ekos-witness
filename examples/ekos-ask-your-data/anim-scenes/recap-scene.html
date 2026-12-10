@@ -1,0 +1,67 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../lib/style.css">
+<!-- Reference scene from the EKOS "Ask your data" demo (Nov 2026; BRAND=ekos). Copy to $DEMO/anim/scenes/<step-id>.html and change paths, rects, cues and texts. -->
+<style>
+.flip { position:absolute; width:520px; height:330px; perspective:1600px; }
+.flip .in { position:absolute; inset:0; transform-style:preserve-3d; }
+.face { position:absolute; inset:0; border-radius:30px; border:5px solid #fff; padding:30px 32px; backface-visibility:hidden; box-shadow:0 14px 0 rgba(0,0,0,.2); }
+.face h3 { margin:0 0 10px; font-size:24px; letter-spacing:3px; text-transform:uppercase; }
+.face p { margin:0; font-size:38px; font-weight:900; line-height:1.15; }
+.face small { display:block; margin-top:14px; font-size:26px; font-weight:700; opacity:.85; }
+.front { background:#ff6b6b; color:#fff; } .back { background:#5ee6c0; color:#1b2450; transform:rotateY(180deg); }
+.tile { position:absolute; width:520px; height:400px; background:#fff; color:#1b2450; border-radius:34px; padding:34px; text-align:center; box-shadow:0 14px 0 rgba(0,0,0,.2); }
+.tile p { font-size:38px; font-weight:900; margin:18px 0 0; line-height:1.15; }
+.tile small { display:block; font-size:26px; font-weight:700; color:#4a5785; margin-top:10px; }
+</style></head><body>
+<div id="stage"></div>
+<script src="../lib/engine.js"></script><script src="../lib/icons.js"></script>
+<script>
+const st = E.$("#stage"), c = E.cue;
+const tOpen = c("still open"), tRecap = c("to recap"), tTry = c("try it yourself");
+const bug = `<svg width="90" height="90" viewBox="0 0 90 90"><ellipse cx="45" cy="50" rx="22" ry="28" fill="#ff6b6b" stroke="#fff" stroke-width="5"/><circle cx="45" cy="22" r="13" fill="#ff6b6b" stroke="#fff" stroke-width="5"/><path d="M23 40 L8 32 M23 55 L6 55 M23 68 L10 78 M67 40 L82 32 M67 55 L84 55 M67 68 L80 78 M38 12 L32 2 M52 12 L58 2" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M45 26 V76" stroke="#fff" stroke-width="4"/></svg>`;
+const h = E.el("div", "title-xl", "Recording found <span style='color:#ff6b6b'>3 real faults</span>", st);
+Object.assign(h.style, { left: "150px", top: "110px", fontSize: "78px" }); E.show(h, .4, tOpen, { kind: "up" });
+const bg = E.el("div", "", bug, st); Object.assign(bg.style, { position: "absolute", left: "1640px", top: "90px" });
+E.show(bg, .9, tOpen, { kind: "pop", wobble: 10 });
+E.sticker(st, "…and each one changed the product", 150, 230, c("each one changed"), tOpen, { cls: "white", size: 38, rot: -2 });
+const cards = [
+  ["asked to delete", "now refuses", "A request to delete invoices", "EKOS sent back a DELETE. Superset's guard stopped it.", "EKOS 1.4.5 refuses any write", "and returns no SQL at all"],
+  ["dashboard request", "now reports", "A dashboard failed silently", "“The model did not answer with JSON.”", "It now says why", "and retries a cut-off reply once"],
+  ["monthly chart", "fixed too", "A monthly chart drew 1 everywhere", "it counted rows already counted", "Fixed", "the chart sums the counts now"]];
+cards.forEach(([cIn, cFix, f1, f2, b1, b2], i) => {
+  const x = 150 + i * 560, t0 = c(cIn), t1 = c(cFix, { after: t0 });
+  const k = E.el("div", "flip", `<div class="in"><div class="face front"><h3>Found</h3><p>${f1}</p><small>${f2}</small></div><div class="face back"><h3>Fixed</h3><p>${b1}</p><small>${b2}</small></div></div>`, st);
+  Object.assign(k.style, { left: x + "px", top: "390px" });
+  E.show(k, t0, tOpen, { kind: "up", rot: [-2, 1.5, -1][i] });
+  const inn = k.querySelector(".in");
+  E.add(t => { inn.style.transform = `rotateY(${180 * E.prog(t, t1, .9, E.ease.back)}deg)`; });
+  const ck = E.el("div", "", I.check(90), st); Object.assign(ck.style, { position: "absolute", left: x + 450 + "px", top: "350px" });
+  E.show(ck, t1 + .7, tOpen, { kind: "pop" });
+});
+E.sticker(st, "every take is kept in the run log", 960, 820, c("every take"), tOpen, { anchor: "center", cls: "sky", size: 40 });
+// still open
+const h2 = E.el("div", "title-xl", "Still open", st); Object.assign(h2.style, { left: "150px", top: "140px", color: "#ffd166" });
+E.show(h2, tOpen, tRecap, { kind: "up" });
+[["the refusal's wording", "wording"], ["a sign-in quirk on a direct link", "direct link"], ["no live database checks on Azure", "live database"], ["a SQLite security advisory in EKOS", "security advisory"]]
+  .forEach(([txt, cw], i) => E.sticker(st, "⏳ ".replace("⏳ ", "") + txt, 180 + (i % 2) * 820, 360 + Math.floor(i / 2) * 200, c(cw, { after: tOpen }), tRecap, { cls: "white", size: 40, rot: [-2, 2, 1, -1.5][i] }));
+const hg = E.el("div", "", I.mascot(230, "happy"), st); Object.assign(hg.style, { position: "absolute", left: "1560px", top: "720px" });
+E.show(hg, tOpen + .5, tRecap, { kind: "pop", wobble: 3 });
+// recap tiles
+const h3 = E.el("div", "title-xl", "To recap", st); Object.assign(h3.style, { left: "150px", top: "110px" });
+E.show(h3, tRecap, tTry, { kind: "up" });
+const tiles = [[c("three questions", { after: tRecap }), I.mascot(150), "3 questions answered", "in a few seconds each, every table and join traced to its evidence"],
+  [c("request to delete", { after: tRecap }), I.lock(150, "#ff6b6b"), "Delete refused", "before any SQL came back"],
+  [c("dashboard of three", { after: tRecap }), I.chart(150), "A dashboard from 1 sentence", "3 charts, every query checked by EKOS"]];
+tiles.forEach(([t0, icon, p, s], i) => {
+  const k = E.el("div", "tile", `${icon}<p>${p}</p><small>${s}</small>`, st);
+  Object.assign(k.style, { left: 150 + i * 560 + "px", top: "300px" }); E.show(k, t0, tTry, { kind: "pop", rot: [-2, 1.5, -1][i] });
+});
+// finale
+const fin = E.el("div", "", null, st); Object.assign(fin.style, { position: "absolute", inset: "0" });
+const mm = E.el("div", "", I.mascot(330), fin); Object.assign(mm.style, { position: "absolute", left: "795px", top: "160px" });
+E.show(mm, tTry - .2, 1e9, { kind: "pop" });
+E.add(t => { if (t > tTry) mm.style.transform += ` translateY(${-Math.abs(Math.sin((t - tTry) * 4)) * 40 * Math.max(0, 1 - (t - tTry) / 2.5)}px)`; });
+const url = E.el("div", "title-xl", "Try it: <span style='color:#5ee6c0'>ekos.dev/demo</span>", fin);
+Object.assign(url.style, { left: "60px", width: "1800px", textAlign: "center", top: "560px", fontSize: "110px" });
+E.show(url, tTry + .3, 1e9, { kind: "pop" });
+E.confetti(st, 960, 420, tTry + .4, 120);
+</script></body></html>

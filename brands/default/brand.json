@@ -1,0 +1,19 @@
+{
+ "_doc": "Brand settings. Colours are hex without '#' where ffmpeg uses them.",
+ "name": "default",
+ "step_label": "STEP {n}",
+ "video": {
+  "accent": "7fd1b9",
+  "title_box": "black@0.66"
+ },
+ "anim": {
+  "label_color": "ffd166",
+  "title_box": "1b2450@0.85"
+ },
+ "mascot": {
+  "label": "",
+  "color": "#5ee6c0",
+  "color_light": "#7ff0d2"
+ },
+ "voice": "kokoro:am_michael"
+}
