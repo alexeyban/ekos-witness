@@ -10,14 +10,14 @@ Run by Claude Code following `TESTPLAN.md`, started 2026-12-10 16:52 CET.
 >
 > | here | was | fix |
 > |---|---|---|
-> | `62324b9` | `bbf3ea2` | Dockerfile: `libatomic1` |
-> | `75b7b2e` | `31e45fa` | setup.sh: DejaVu check vs `grep -q` + pipefail |
-> | `c180aa8` | `f32aa87` + `ce3c2c1` | Dockerfile: chmod in the setup layer (image size), `mkdir -p hf cache` for `WITH_ANIM=0` |
-> | `9c53cbc` | `2ca4c9f` | Dockerfile: kit readable for non-root runs |
-> | `b32c26d` | `0167d8f` | `witness new` / `anim init`: dangling `tools` link |
+> | `b4a1da4` | `bbf3ea2` | Dockerfile: `libatomic1` |
+> | `a60cf0c` | `31e45fa` | setup.sh: DejaVu check vs `grep -q` + pipefail |
+> | `54b1bc6` | `f32aa87` + `ce3c2c1` | Dockerfile: chmod in the setup layer (image size), `mkdir -p hf cache` for `WITH_ANIM=0` |
+> | `d83e300` | `2ca4c9f` | Dockerfile: kit readable for non-root runs |
+> | `ff41c26` | `0167d8f` | `witness new` / `anim init`: dangling `tools` link |
 >
 > Not yet re-run under the new name: the full plan (the evidence features are new and untested by this report).
-> README open issues R1/R2 (install line) still apply here.
+> README open issues R1/R2 (install line) are fixed in `eb31f72`; machine details, local paths and private demo names are redacted.
 
 ## Summary
 
