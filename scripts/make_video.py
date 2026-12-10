@@ -6,7 +6,7 @@
 
 Per stage, read from the review page (its order is the video's order):
   - the narration WAV sets the stage's length (plus a short pause before and after);
-  - the stage's screenshots share that time evenly, each with a slow eased zoom or pan
+  - the stage's screenshots share that time (evenly, or by the weights in shots.txt), each with a slow eased zoom or pan
     (Ken Burns), crossfading into the next;
   - the stage title fades in at the lower left for a few seconds (not on the title card);
   - the stage fades in from and out to black.
@@ -193,34 +193,54 @@ def alpha(t0: float, t1: float, f=0.5) -> str:
             f"if(lt(t,{t1 - f}),1,if(lt(t,{t1}),({t1}-t)/{f},0))))")
 
 
+def shot_weights(root: Path, st: Stage) -> list:
+    """Per-shot weights from manifest.json (shots.txt `shot-2.png 2`); 1.0 where none is given."""
+    try:
+        import json
+        steps = json.loads((root / "manifest.json").read_text())
+        steps = steps.get("steps", steps) if isinstance(steps, dict) else steps
+        found = {}
+        for step in steps:
+            for sh in step.get("shots", []):
+                if isinstance(sh, dict):
+                    found[sh["path"]] = float(sh.get("weight", 1.0))
+        return [max(found.get(s, 1.0), 0.05) for s in st.shots]
+    except (OSError, ValueError, AttributeError, KeyError, TypeError):
+        return [1.0] * len(st.shots)
+
+
 def build_segment(st: Stage, root: Path, seg_dir: Path, burn: bool, force: bool) -> Path:
     out = seg_dir / f"{st.id}.mp4"
     wav = root / st.audio
     shots = [root / s for s in st.shots]
+    shots_txt = wav.parent / "shots.txt"                  # weights live there: a change must rebuild
+    deps = [wav, *shots] + ([shots_txt] if shots_txt.exists() else [])
     if (not force and out.exists()
-            and all(out.stat().st_mtime > p.stat().st_mtime for p in [wav, *shots])):
+            and all(out.stat().st_mtime > p.stat().st_mtime for p in deps)):
         return out
     speech = duration(wav)
     total = HEAD + speech + TAIL
     n = len(shots)
-    each = (total + (n - 1) * XFADE) / n          # every shot's own length, overlaps included
+    w = shot_weights(root, st)
+    visible = total + (n - 1) * XFADE                     # all shots' own lengths, overlaps included
+    lengths = [max(visible * wi / sum(w), 2 * XFADE + 0.5) for wi in w]
+    lengths[-1] += visible - sum(lengths)                 # keep the sum exact after the floor
 
     cmd = ["ffmpeg", "-v", "error", "-y"]
-    for s in shots:
+    for s, each in zip(shots, lengths):
         cmd += ["-loop", "1", "-framerate", str(FPS), "-t", f"{each:.3f}", "-i", str(s)]
     cmd += ["-i", str(wav)]
 
-    frames = int(round(each * FPS))
     chains = []
     for i in range(n):
-        z, x, y = motion(i, frames)
+        z, x, y = motion(i, int(round(lengths[i] * FPS)))
         chains.append(
             f"[{i}:v]scale={W * 2}:{H * 2}:flags=lanczos,"
             f"zoompan=z='{z}':x='{x}':y='{y}':d=1:s={W}x{H}:fps={FPS},"
             f"setsar=1,format=yuv420p[s{i}]")
-    last = "s0"
+    last, offset = "s0", 0.0
     for i in range(1, n):
-        offset = i * (each - XFADE)
+        offset += lengths[i - 1] - XFADE
         chains.append(f"[{last}][s{i}]xfade=transition=fade:duration={XFADE}:"
                       f"offset={offset:.3f}[x{i}]")
         last = f"x{i}"
