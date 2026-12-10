@@ -34,7 +34,7 @@ Then ask Claude something like "record a narrated demo of `mytool init` → `myt
 ### As scripts
 
 ```bash
-./setup.sh && ./doctor.sh
+./setup.sh && ./doctor.sh                               # minimal system / server: ./setup.sh --with-deps
 ./examples/hello-cli/record.sh /tmp/hello               # title card, two real commands, narration
 DEMO=/tmp/hello bin/witness build --name hello-cli          # → /tmp/hello/video/hello-cli.mp4
 ```
@@ -84,7 +84,9 @@ Product words and looks are kept out of the code. A brand folder can hold `brand
 
 `setup.sh` installs Playwright with Chromium, Kokoro and, optionally, Whisper and Qwen3-TTS into `~/.local/share/ekos-witness`. `doctor.sh` tells you what's missing.
 
-On Debian/Ubuntu: `sudo apt install ffmpeg espeak-ng fonts-dejavu-core fonts-ubuntu python3-venv tesseract-ocr`
+On Debian/Ubuntu: `sudo apt update && sudo apt install ffmpeg espeak-ng fonts-dejavu-core fonts-ubuntu python3-venv tesseract-ocr libatomic1`
+
+On a machine without a desktop browser stack (a server, a minimal or fresh install), run `./setup.sh --with-deps` instead: it lets Playwright install Chromium's system libraries (needs sudo). `doctor.sh` says so if Chromium does not launch.
 
 ## Credits and licences
 

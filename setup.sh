@@ -28,7 +28,7 @@ for t in ffmpeg ffprobe python3 script; do command -v "$t" >/dev/null || missing
 fc-list : family 2>/dev/null | grep -i "DejaVu Sans" >/dev/null || missing+=("fonts-dejavu-core")   # not grep -q: SIGPIPE + pipefail
 if [ ${#missing[@]} -gt 0 ]; then
   echo "missing system tools: ${missing[*]}" >&2
-  echo "Debian/Ubuntu: sudo apt install ffmpeg espeak-ng fonts-dejavu-core fonts-ubuntu python3-venv util-linux" >&2
+  echo "Debian/Ubuntu: sudo apt install ffmpeg espeak-ng fonts-dejavu-core fonts-ubuntu python3-venv util-linux libatomic1" >&2
   exit 1
 fi
 python3 -c 'import sys; assert (3, 10) <= sys.version_info[:2] <= (3, 12), sys.version' 2>/dev/null \
