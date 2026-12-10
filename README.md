@@ -39,6 +39,10 @@ Then ask Claude something like "record a narrated demo of `mytool init` → `myt
 DEMO=/tmp/hello bin/witness build --name hello-cli          # → /tmp/hello/video/hello-cli.mp4
 ```
 
+### Proof of concept: a real open-source tool
+
+[`examples/datacontract-cli`](examples/datacontract-cli/RUNBOOK.md) records a 6-minute demo of datacontract-cli: import a contract from a CSV, test it (15 checks pass), deliver a file with 4 planted problems (4 errors found), catch a breaking change. The runbook, the capture script, narration drafts and the publishing texts are all there.
+
 ### In Docker (render on any machine or a rented server)
 
 ```bash

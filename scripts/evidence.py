@@ -11,7 +11,7 @@ written by term_shot.py / web_shot.py). It then checks, and reports as warnings:
   - a shot without provenance (not made by the bundled shot scripts),
   - a shot or its source output changed after the shot was taken,
   - a shot made from another step's output (one step = one run),
-  - a number written in digits in narration.txt that none of the step's outputs contains.
+  - a number written in digits in narration.txt that none of the step's outputs (or its card) contains.
 The evidence id is the SHA-256 of all (path, hash) pairs; make_video.py writes it into the MP4's
 metadata, so a published video points at exactly one set of files.
 """
@@ -115,7 +115,10 @@ def step_record(demo: Path, step: dict) -> dict:
     commands = []
     if (d / "cmd.sh").exists():
         commands = [l for l in (d / "cmd.sh").read_text().splitlines() if l.strip()]
-    if (d / "narration.txt").exists() and outputs:
+    cards = [demo / (sh["provenance"] or {}).get("source", "") for sh in shots
+             if (sh["provenance"] or {}).get("kind") == "card"]
+    out_text += "\n".join(re.sub(r"<[^>]+>", " ", c.read_text(errors="replace")) for c in cards if c.is_file())
+    if (d / "narration.txt").exists() and out_text.strip():
         miss = numbers_missing((d / "narration.txt").read_text(), out_text)
         if miss:
             warnings.append("narration says " + ", ".join(miss) + " — not found in this step's outputs")
