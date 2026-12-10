@@ -22,7 +22,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY . /opt/ekos-witness
 RUN cd /opt/ekos-witness && rm -f config.env \
  && ./setup.sh --with-deps --offline-fonts $( [ "$WITH_ANIM" = 1 ] && echo --anim ) \
- && chmod -R a+rX /opt/witness
+ && chmod -R a+rX /opt/witness /opt/ekos-witness   # non-root runs (-u UID) must read the kit, whatever umask the build context had
 # Bake the model weights into the image, so a run needs no network.
 RUN t=$(mktemp -d) && echo "Warm up the voice." > $t/narration.txt \
  && VOICE=$VOICE /opt/ekos-witness/scripts/narrate.sh $t \
