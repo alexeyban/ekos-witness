@@ -17,7 +17,7 @@ ENV DEBIAN_FRONTEND=noninteractive PIP_NO_CACHE_DIR=1 \
     HF_HOME=/opt/witness/hf PLAYWRIGHT_BROWSERS_PATH=/opt/witness/browsers XDG_CACHE_HOME=/opt/witness/cache
 RUN apt-get update && apt-get install -y --no-install-recommends \
       python3 python3-venv python3-pip ffmpeg espeak-ng fonts-dejavu-core fonts-ubuntu \
-      tesseract-ocr util-linux ca-certificates curl fontconfig \
+      tesseract-ocr util-linux ca-certificates curl fontconfig libatomic1 \
  && rm -rf /var/lib/apt/lists/*
 COPY . /opt/ekos-witness
 RUN cd /opt/ekos-witness && rm -f config.env \
