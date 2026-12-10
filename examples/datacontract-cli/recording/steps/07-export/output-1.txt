@@ -1,0 +1,9 @@
+-- Data Contract: orders
+-- SQL Dialect: postgres
+CREATE TABLE orders [1m([0m
+  order_id text not null,
+  customer_id text not null,
+  order_date text not null,
+  status text not null,
+  amount double precision not null
+[1m)[0m;

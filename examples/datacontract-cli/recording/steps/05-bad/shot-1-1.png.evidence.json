@@ -1,0 +1,18 @@
+{
+  "shot": "steps/05-bad/shot-1-1.png",
+  "shot_sha256": "a18b7bacf59a7736e2f30331d87dca0205b0976d13212f34b94141255ba4b6dc",
+  "taken_at": "2026-12-10T18:56:07+01:00",
+  "kind": "terminal",
+  "source": "steps/05-bad/output-1.txt",
+  "source_sha256": "9f1c7dac1e908a18fddd3705c7f4d87ce08d0d1c5cb8d9b4d2308dbf0413ac30",
+  "command_as_typed": "sed -n '/# BAD/,/does not allow/p' make_data.py",
+  "source_lines": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "highlighted": [],
+  "frame": "1/1"
+}

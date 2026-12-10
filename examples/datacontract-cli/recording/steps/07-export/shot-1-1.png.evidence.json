@@ -1,0 +1,22 @@
+{
+  "shot": "steps/07-export/shot-1-1.png",
+  "shot_sha256": "0de100df7aa9966199d47cd1bf1b12d1b35afa905f71c6c196a5f1c7fe1706a2",
+  "taken_at": "2026-12-10T18:56:13+01:00",
+  "kind": "terminal",
+  "source": "steps/07-export/output-1.txt",
+  "source_sha256": "b7f60e9e82439108892d3df0412e3bb7122b41e0aa283f11baa3b370c2129231",
+  "command_as_typed": "datacontract export sql datacontract.yaml --dialect postgres",
+  "source_lines": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "highlighted": [],
+  "frame": "1/1"
+}

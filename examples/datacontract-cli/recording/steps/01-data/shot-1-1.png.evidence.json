@@ -1,0 +1,21 @@
+{
+  "shot": "steps/01-data/shot-1-1.png",
+  "shot_sha256": "b79d0fa5e29e1efa6e46a4da30c953bac2fdb4b3831b51de2fbaf4748c10a2f1",
+  "taken_at": "2026-12-10T18:56:00+01:00",
+  "kind": "terminal",
+  "source": "steps/01-data/output-1.txt",
+  "source_sha256": "d807219de6d68e2b56f595d37ffbb61618f8ec539df884b7e66e69b42802aecc",
+  "command_as_typed": "datacontract --version && head -6 orders.csv && wc -l orders.csv",
+  "source_lines": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "highlighted": [],
+  "frame": "1/1"
+}

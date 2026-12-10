@@ -1,0 +1,33 @@
+{
+  "shot": "steps/02-import/shot-2-2.png",
+  "shot_sha256": "46bca519a1b76ef3480add07f881e33189f69550916cfa39ef2d8bbeb43bf2f6",
+  "taken_at": "2026-12-10T18:56:02+01:00",
+  "kind": "terminal",
+  "source": "steps/02-import/output-2.txt",
+  "source_sha256": "c4e87af2c2516d3f03d12078f57cc40886ada2a5a811e878465d33e975ddf33e",
+  "command_as_typed": "cat datacontract.yaml",
+  "source_lines": [
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "highlighted": [],
+  "frame": "2/2"
+}

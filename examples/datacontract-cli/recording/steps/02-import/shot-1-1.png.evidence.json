@@ -1,0 +1,14 @@
+{
+  "shot": "steps/02-import/shot-1-1.png",
+  "shot_sha256": "a46777fd8306ded3347b5a60a3e43c698d9f463e0bca649abaf2b1ae64e7d72e",
+  "taken_at": "2026-12-10T18:56:01+01:00",
+  "kind": "terminal",
+  "source": "steps/02-import/output-1.txt",
+  "source_sha256": "ddc1264fc4faf6978429fccc4e1358d770628dd45a6ada2802e75c886e21677c",
+  "command_as_typed": "datacontract import csv --source orders.csv --no-examples --output datacontract.yaml --id orders --owner sales-analytics",
+  "source_lines": [
+    1
+  ],
+  "highlighted": [],
+  "frame": "1/1"
+}

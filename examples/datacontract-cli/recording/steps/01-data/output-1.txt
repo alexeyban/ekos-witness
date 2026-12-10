@@ -1,0 +1,8 @@
+[1;36m1.2[0m.[1;36m12[0m
+order_id,customer_id,order_date,status,amount
+ORD-0001,C008,2026-11-01,delivered,141.14
+ORD-0002,C015,2026-11-05,delivered,55.74
+ORD-0003,C035,2026-11-03,delivered,213.85
+ORD-0004,C002,2026-11-03,placed,120.17
+ORD-0005,C039,2026-11-01,delivered,103.42
+201 orders.csv

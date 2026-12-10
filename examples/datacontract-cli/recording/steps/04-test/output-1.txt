@@ -1,0 +1,22 @@
+Testing datacontract.yaml
+Server: production [1m([0m[33mtype[0m=[35mlocal[0m, [33mformat[0m=[35mcsv[0m, [33mpath[0m=[35morders[0m.csv[1m)[0m
+╭────────┬──────────────────────────────────────────────────────────┬─────────────┬─────────╮
+│[1m [0m[1mResult[0m[1m [0m│[1m [0m[1mCheck                                                   [0m[1m [0m│[1m [0m[1mField      [0m[1m [0m│[1m [0m[1mDetails[0m[1m [0m│
+├────────┼──────────────────────────────────────────────────────────┼─────────────┼─────────┤
+│ [32mpassed[0m │ Check that model orders has row_count > 0                │             │         │
+│ [32mpassed[0m │ Check that field 'amount' is present                     │ amount      │         │
+│ [32mpassed[0m │ Check that field amount has no missing values            │ amount      │         │
+│ [32mpassed[0m │ Check that field amount has a minimum of 0               │ amount      │         │
+│ [32mpassed[0m │ Check that field amount has a maximum of 10000           │ amount      │         │
+│ [32mpassed[0m │ Check that field 'customer_id' is present                │ customer_id │         │
+│ [32mpassed[0m │ Check that field customer_id has no missing values       │ customer_id │         │
+│ [32mpassed[0m │ Check that field 'order_date' is present                 │ order_date  │         │
+│ [32mpassed[0m │ Check that field order_date has no missing values        │ order_date  │         │
+│ [32mpassed[0m │ Check that field 'order_id' is present                   │ order_id    │         │
+│ [32mpassed[0m │ Check that field order_id has no missing values          │ order_id    │         │
+│ [32mpassed[0m │ Check that unique field order_id has no duplicate values │ order_id    │         │
+│ [32mpassed[0m │ Check that field 'status' is present                     │ status      │         │
+│ [32mpassed[0m │ Check that field status has no missing values            │ status      │         │
+│ [32mpassed[0m │ Check that field status has invalid_count = 0            │ status      │         │
+╰────────┴──────────────────────────────────────────────────────────┴─────────────┴─────────╯
+🟢 Data contract is valid. Ran [1;36m15[0m checks. Took [1;36m0.878567[0m seconds.

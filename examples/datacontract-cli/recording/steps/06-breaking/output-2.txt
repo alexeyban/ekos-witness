@@ -1,0 +1,12 @@
+Perspective: consumer
+Summary
+[ 1 Error ]  [ 3 Info ]
+╭──────────┬─────────┬─────────────────────────────────────╮
+│ Severity │ Change  │ Field                               │
+├──────────┼─────────┼─────────────────────────────────────┤
+│ INFO     │ Added   │ schema.orders.properties.currency   │
+│ ERROR    │ Removed │ schema.orders.properties.order_date │
+│ INFO     │ Added   │ schema.orders.properties.ordered_at │
+│ INFO     │ Updated │ version                             │
+╰──────────┴─────────┴─────────────────────────────────────╯
+

@@ -1,0 +1,13 @@
+{
+  "shot": "steps/07-export/shot-2.png",
+  "shot_sha256": "c2216c246eede88fd368dd5fb52fcec45b9a3956346b843f7a13e5d2800204ee",
+  "taken_at": "2026-12-10T18:56:17+01:00",
+  "kind": "web",
+  "url": "http://localhost:47707/orders.html",
+  "final_url": "http://localhost:47707/orders.html",
+  "title": "Data Contract",
+  "clicks": [],
+  "zoom": null,
+  "scroll_to": null,
+  "center": null
+}

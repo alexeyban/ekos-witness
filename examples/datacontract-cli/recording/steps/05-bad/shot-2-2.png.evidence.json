@@ -1,0 +1,19 @@
+{
+  "shot": "steps/05-bad/shot-2-2.png",
+  "shot_sha256": "af3060f31413454cc8499443c9241a6f51b3fae1470a4838de1b84cb937f3a9b",
+  "taken_at": "2026-12-10T18:56:10+01:00",
+  "kind": "terminal",
+  "source": "steps/05-bad/output-2.txt",
+  "source_sha256": "4d5ef31d4978f37e3bb1adf9f0067956798581285ac8f878f81580fff5a28da4",
+  "command_as_typed": "datacontract test datacontract.yaml",
+  "source_lines": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "highlighted": [],
+  "frame": "2/2"
+}

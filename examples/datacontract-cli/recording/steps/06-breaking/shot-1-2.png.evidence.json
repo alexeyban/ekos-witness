@@ -1,0 +1,18 @@
+{
+  "shot": "steps/06-breaking/shot-1-2.png",
+  "shot_sha256": "47c90304250323c6ded4017019cd13f40ff4deaf29bbf5455cfbf2ce6be30230",
+  "taken_at": "2026-12-10T18:56:10+01:00",
+  "kind": "terminal",
+  "source": "steps/06-breaking/output-1.txt",
+  "source_sha256": "e0e730f484e3c15af4971a6bed9aa319199a298242fed18d9174ac9e443612dd",
+  "command_as_typed": "diff -u --color=always datacontract.yaml datacontract-v2.yaml",
+  "source_lines": [
+    28,
+    29,
+    30,
+    31,
+    32
+  ],
+  "highlighted": [],
+  "frame": "2/2"
+}

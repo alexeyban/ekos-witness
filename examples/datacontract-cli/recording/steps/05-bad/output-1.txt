@@ -1,0 +1,5 @@
+    # BAD: the four problems the contract test should find
+    rows[17]["amount"] = "-12.50"                     # a negative amount
+    rows[103]["customer_id"] = ""                     # a missing customer
+    rows[150]["order_id"] = rows[149]["order_id"]     # a duplicate order id
+    rows[60]["status"] = "refunded"                   # a status the contract does not allow

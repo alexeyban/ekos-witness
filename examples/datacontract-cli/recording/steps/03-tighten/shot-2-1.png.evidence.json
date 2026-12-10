@@ -1,0 +1,19 @@
+{
+  "shot": "steps/03-tighten/shot-2-1.png",
+  "shot_sha256": "35a80be4af52740b22f830cc42392eba79a69901d7b49ff9f45f4c22825b9090",
+  "taken_at": "2026-12-10T18:56:04+01:00",
+  "kind": "terminal",
+  "source": "steps/03-tighten/output-2.txt",
+  "source_sha256": "d148c5e13513404d633919a6932eb6d5e5f458878020855a742fdcad80e5c8c0",
+  "command_as_typed": "datacontract lint datacontract.yaml",
+  "source_lines": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "highlighted": [],
+  "frame": "1/1"
+}

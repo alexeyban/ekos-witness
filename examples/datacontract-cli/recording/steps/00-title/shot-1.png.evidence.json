@@ -1,0 +1,8 @@
+{
+  "shot": "steps/00-title/shot-1.png",
+  "shot_sha256": "c2c729109b235219379b49f5595aec1c1b8f8e273295249b61cdbb569ffc8c3a",
+  "taken_at": "2026-12-10T18:55:59+01:00",
+  "kind": "card",
+  "source": "steps/00-title/card.html",
+  "source_sha256": "e7da60c2d55d3238f548d978b12c8c29e651181e397500bd17e3f9449568de9a"
+}

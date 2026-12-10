@@ -1,0 +1,8 @@
+{
+  "shot": "steps/08-recap/shot-1.png",
+  "shot_sha256": "3de14db5dd6212d02b1b8ff8fc3105f6bfa70043cf2ae614549dc366ceebf274",
+  "taken_at": "2026-12-10T18:56:21+01:00",
+  "kind": "card",
+  "source": "steps/08-recap/card.html",
+  "source_sha256": "4d790baed34d03809d361de7f0adf3bf67eb7801584aa42efd239c7b5ad9997a"
+}

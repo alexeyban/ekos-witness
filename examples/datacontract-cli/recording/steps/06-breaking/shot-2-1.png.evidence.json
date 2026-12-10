@@ -1,0 +1,24 @@
+{
+  "shot": "steps/06-breaking/shot-2-1.png",
+  "shot_sha256": "a622dd0c7018130fbe4e0c25a501ab28a1443c639290c19c0480bedea2a4de02",
+  "taken_at": "2026-12-10T18:56:12+01:00",
+  "kind": "terminal",
+  "source": "steps/06-breaking/output-2.txt",
+  "source_sha256": "624f9d1e966983a9bc93f578b2a29fef45f9957c2a47732d58492feafad5b190",
+  "command_as_typed": "datacontract breaking datacontract.yaml datacontract-v2.yaml 2>&1 | head -12",
+  "source_lines": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "highlighted": [],
+  "frame": "1/1"
+}

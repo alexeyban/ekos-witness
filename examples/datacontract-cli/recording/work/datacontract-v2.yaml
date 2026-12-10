@@ -1,0 +1,67 @@
+version: 2.0.0
+kind: DataContract
+apiVersion: v3.2.0
+id: orders
+name: Orders
+status: active
+servers:
+- server: production
+  type: local
+  customProperties:
+  - property: delimiter
+    value: ','
+  format: csv
+  path: orders.csv
+schema:
+- name: orders
+  physicalType: table
+  description: One row per customer order.
+  logicalType: object
+  physicalName: orders
+  properties:
+  - name: order_id
+    physicalType: VARCHAR
+    logicalType: string
+    required: true
+    unique: true
+  - name: customer_id
+    physicalType: VARCHAR
+    logicalType: string
+    required: true
+  - name: ordered_at
+    physicalType: TIMESTAMP
+    logicalType: timestamp
+    required: true
+  - name: status
+    physicalType: VARCHAR
+    logicalType: string
+    required: true
+    quality:
+    - type: library
+      metric: invalidValues
+      arguments:
+        validValues:
+        - placed
+        - shipped
+        - delivered
+        - cancelled
+      mustBe: 0
+      description: Only known order statuses
+  - name: amount
+    physicalType: DOUBLE
+    logicalType: number
+    logicalTypeOptions:
+      minimum: 0
+      maximum: 10000
+    required: true
+  - name: currency
+    physicalType: VARCHAR
+    logicalType: string
+    required: false
+  quality:
+  - type: library
+    metric: rowCount
+    mustBeGreaterThan: 0
+    description: The file is not empty
+team:
+  name: sales-analytics

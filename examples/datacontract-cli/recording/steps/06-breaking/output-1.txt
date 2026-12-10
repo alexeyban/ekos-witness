@@ -1,0 +1,32 @@
+[1m--- datacontract.yaml	2026-12-10 18:56:02.764863172 +0100[0m
+[1m+++ datacontract-v2.yaml	2026-12-10 18:56:10.135937637 +0100[0m
+[36m@@ -1,4 +1,4 @@[0m
+[31m-version: 1.0.0[0m
+[32m+version: 2.0.0[0m
+ kind: DataContract
+ apiVersion: v3.2.0
+ id: orders
+[36m@@ -28,9 +28,9 @@[0m
+     physicalType: VARCHAR
+     logicalType: string
+     required: true
+[31m-  - name: order_date[0m
+[31m-    physicalType: VARCHAR[0m
+[31m-    logicalType: date[0m
+[32m+  - name: ordered_at[0m
+[32m+    physicalType: TIMESTAMP[0m
+[32m+    logicalType: timestamp[0m
+     required: true
+   - name: status
+     physicalType: VARCHAR
+[36m@@ -54,6 +54,10 @@[0m
+       minimum: 0
+       maximum: 10000
+     required: true
+[32m+  - name: currency[0m
+[32m+    physicalType: VARCHAR[0m
+[32m+    logicalType: string[0m
+[32m+    required: false[0m
+   quality:
+   - type: library
+     metric: rowCount

@@ -1,0 +1,47 @@
+version: 1.0.0
+kind: DataContract
+apiVersion: v3.2.0
+id: orders
+name: My Data Contract
+status: draft
+servers:
+- server: production
+  type: local
+  customProperties:
+  - property: delimiter
+    value: ','
+  format: csv
+  path: orders.csv
+schema:
+- name: orders
+  physicalType: table
+  description: Generated model of orders.csv
+  logicalType: object
+  physicalName: orders
+  properties:
+  - name: order_id
+    physicalType: VARCHAR
+    logicalType: string
+    required: true
+    unique: true
+  - name: customer_id
+    physicalType: VARCHAR
+    logicalType: string
+    required: true
+  - name: order_date
+    physicalType: VARCHAR
+    logicalType: date
+    required: true
+  - name: status
+    physicalType: VARCHAR
+    logicalType: string
+    required: true
+  - name: amount
+    physicalType: DOUBLE
+    logicalType: number
+    logicalTypeOptions:
+      minimum: 7.92
+      maximum: 492.73
+    required: true
+team:
+  name: sales-analytics

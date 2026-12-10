@@ -1,0 +1,122 @@
+{
+  "steps": [
+    {
+      "id": "00-title",
+      "title": "Data contracts, tested on real data",
+      "audio": "steps/00-title/narration.wav",
+      "duration_s": 38.0,
+      "shots": [
+        "steps/00-title/shot-1.png"
+      ]
+    },
+    {
+      "id": "01-data",
+      "title": "The data and the tool",
+      "audio": "steps/01-data/narration.wav",
+      "duration_s": 34.1,
+      "shots": [
+        "steps/01-data/shot-1-1.png"
+      ]
+    },
+    {
+      "id": "02-import",
+      "title": "Import a contract from the CSV",
+      "audio": "steps/02-import/narration.wav",
+      "duration_s": 45.5,
+      "shots": [
+        {
+          "path": "steps/02-import/shot-1-1.png",
+          "weight": 0.4
+        },
+        {
+          "path": "steps/02-import/shot-2-1.png",
+          "weight": 1.3
+        },
+        {
+          "path": "steps/02-import/shot-2-2.png",
+          "weight": 1.3
+        }
+      ]
+    },
+    {
+      "id": "03-tighten",
+      "title": "Tighten it, then lint it",
+      "audio": "steps/03-tighten/narration.wav",
+      "duration_s": 37.5,
+      "shots": [
+        {
+          "path": "steps/03-tighten/shot-1-1.png",
+          "weight": 1.2
+        },
+        {
+          "path": "steps/03-tighten/shot-1-2.png",
+          "weight": 1.2
+        },
+        {
+          "path": "steps/03-tighten/shot-2-1.png",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "04-test",
+      "title": "Test the contract against the data",
+      "audio": "steps/04-test/narration.wav",
+      "duration_s": 30.8,
+      "shots": [
+        "steps/04-test/shot-1-1.png"
+      ]
+    },
+    {
+      "id": "05-bad",
+      "title": "A bad delivery",
+      "audio": "steps/05-bad/narration.wav",
+      "duration_s": 42.5,
+      "shots": [
+        "steps/05-bad/shot-1-1.png",
+        "steps/05-bad/shot-2-1.png",
+        "steps/05-bad/shot-2-2.png"
+      ]
+    },
+    {
+      "id": "06-breaking",
+      "title": "A breaking change, before it ships",
+      "audio": "steps/06-breaking/narration.wav",
+      "duration_s": 42.5,
+      "shots": [
+        {
+          "path": "steps/06-breaking/shot-1-1.png",
+          "weight": 1.5
+        },
+        {
+          "path": "steps/06-breaking/shot-1-2.png",
+          "weight": 0.4
+        },
+        {
+          "path": "steps/06-breaking/shot-2-1.png",
+          "weight": 1.4
+        }
+      ]
+    },
+    {
+      "id": "07-export",
+      "title": "Export to SQL and HTML",
+      "audio": "steps/07-export/narration.wav",
+      "duration_s": 36.4,
+      "shots": [
+        "steps/07-export/shot-1-1.png",
+        "steps/07-export/shot-2.png",
+        "steps/07-export/shot-3.png"
+      ]
+    },
+    {
+      "id": "08-recap",
+      "title": "What we saw",
+      "audio": "steps/08-recap/narration.wav",
+      "duration_s": 35.5,
+      "shots": [
+        "steps/08-recap/shot-1.png"
+      ]
+    }
+  ]
+}

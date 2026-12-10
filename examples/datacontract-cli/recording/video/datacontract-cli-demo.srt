@@ -1,0 +1,403 @@
+1
+00:00:00,600 --> 00:00:05,393
+This is a short, recorded demo of
+datacontract-cli, an open source
+
+2
+00:00:05,393 --> 00:00:09,604
+command line tool for data
+contracts in the ODCS standard.
+
+3
+00:00:09,604 --> 00:00:13,888
+Everything you will see ran on
+this machine, in one go, and
+
+4
+00:00:13,888 --> 00:00:17,011
+every number on screen comes from that run.
+
+5
+00:00:17,011 --> 00:00:22,602
+We start from a plain CSV file of orders,
+let the tool write a first contract
+
+6
+00:00:22,602 --> 00:00:27,613
+from it, tighten that contract by
+hand, and test the data against it.
+
+7
+00:00:27,613 --> 00:00:33,640
+Then we deliver a bad file and see what
+the test catches, propose a breaking change
+
+8
+00:00:33,640 --> 00:00:38,650
+to the contract, and finish by
+exporting it to SQL and to a web page.
+
+9
+00:00:40,167 --> 00:00:42,258
+Here is the starting point.
+
+10
+00:00:42,258 --> 00:00:44,736
+The tool reports version 1.2.12.
+
+11
+00:00:44,736 --> 00:00:50,544
+The data is a local CSV file called
+orders.csv, made by a small script that
+
+12
+00:00:50,544 --> 00:00:55,345
+is published with this demo, so
+you can rebuild the same file.
+
+13
+00:00:55,345 --> 00:00:59,449
+Each row is one order: an
+order id, a customer id, an
+
+14
+00:00:59,449 --> 00:01:02,237
+order date, a status, and an amount.
+
+15
+00:01:02,237 --> 00:01:07,193
+The line count says 201: one
+header line and two hundred orders.
+
+16
+00:01:07,193 --> 00:01:11,065
+No database and no cloud
+account are involved: the
+
+17
+00:01:11,065 --> 00:01:14,317
+contract will point straight at this file.
+
+18
+00:01:15,834 --> 00:01:19,342
+We do not write the contract from scratch.
+
+19
+00:01:19,342 --> 00:01:24,521
+The import command reads the CSV
+and writes datacontract.yaml.
+
+20
+00:01:24,521 --> 00:01:26,944
+Let us read what it produced.
+
+21
+00:01:26,944 --> 00:01:33,042
+It is an ODCS contract, version 3.2.0,
+with one server: a local CSV file.
+
+22
+00:01:33,042 --> 00:01:36,968
+The schema has our five
+columns, each marked as
+
+23
+00:01:36,968 --> 00:01:40,727
+required, and order id is also marked unique.
+
+24
+00:01:40,727 --> 00:01:46,657
+Notice the amount column: the tool
+took the smallest and largest values
+
+25
+00:01:46,657 --> 00:01:51,586
+it saw in this file, 7.92 and
+492.73, as the allowed range.
+
+26
+00:01:51,586 --> 00:01:55,762
+That is a reasonable first
+guess, but it describes
+
+27
+00:01:55,762 --> 00:01:58,686
+this sample, not the business rule.
+
+28
+00:01:58,686 --> 00:02:01,359
+So the next step is a human one.
+
+29
+00:02:02,868 --> 00:02:06,411
+A small script makes the
+edits a data owner would
+
+30
+00:02:06,411 --> 00:02:09,520
+make, and the diff shows every one of them.
+
+31
+00:02:09,520 --> 00:02:13,930
+The contract gets a real name
+and moves from draft to active.
+
+32
+00:02:13,930 --> 00:02:17,690
+The description now says
+one row per customer order.
+
+33
+00:02:17,690 --> 00:02:21,377
+The status column gets a
+quality rule: only placed,
+
+34
+00:02:21,377 --> 00:02:24,559
+shipped, delivered or cancelled are allowed.
+
+35
+00:02:24,559 --> 00:02:29,837
+The amount range becomes 0 to 10000,
+a business rule instead of a sample.
+
+36
+00:02:29,837 --> 00:02:34,247
+And the table gets a row count
+check, so an empty file fails.
+
+37
+00:02:34,247 --> 00:02:37,573
+Then lint confirms that the edited contract is
+
+38
+00:02:37,573 --> 00:02:40,393
+still valid against ODCS version 3.2.0.
+
+39
+00:02:41,893 --> 00:02:47,038
+Now the real question: does the data
+keep the promises the contract makes?
+
+40
+00:02:47,038 --> 00:02:50,792
+The test command connects
+to the server defined in the
+
+41
+00:02:50,792 --> 00:02:54,686
+contract, here the local CSV
+file, and runs every check.
+
+42
+00:02:54,686 --> 00:02:56,146
+There are 15 of them.
+
+43
+00:02:56,146 --> 00:02:57,675
+The file is not empty.
+
+44
+00:02:57,675 --> 00:03:01,152
+Every column is present
+and has no missing values.
+
+45
+00:03:01,152 --> 00:03:02,612
+Order ids are unique.
+
+46
+00:03:02,612 --> 00:03:04,837
+Amounts are between 0 and 10000.
+
+47
+00:03:04,837 --> 00:03:08,035
+And every status is one of the allowed values.
+
+48
+00:03:08,035 --> 00:03:12,693
+All 15 checks passed, and the tool
+says the data contract is valid.
+
+49
+00:03:14,193 --> 00:03:15,721
+Next, a bad delivery.
+
+50
+00:03:15,721 --> 00:03:19,942
+To be clear about what we did,
+here is the code that broke
+
+51
+00:03:19,942 --> 00:03:23,144
+the file: four rows were changed on purpose.
+
+52
+00:03:23,144 --> 00:03:28,748
+One amount is negative, one customer id
+is empty, one order id is duplicated,
+
+53
+00:03:28,748 --> 00:03:33,260
+and one status is refunded, which
+the contract does not allow.
+
+54
+00:03:33,260 --> 00:03:39,154
+We regenerate the file with these problems
+and run exactly the same test command.
+
+55
+00:03:39,154 --> 00:03:41,192
+This time the result is red.
+
+56
+00:03:41,192 --> 00:03:47,014
+Four checks failed, one for each planted
+problem: duplicate order ids, a missing
+
+57
+00:03:47,014 --> 00:03:52,035
+customer id, an invalid status, and
+an amount below the minimum of 0.
+
+58
+00:03:52,035 --> 00:03:56,693
+Each failure names the field, the
+check, and the count it found.
+
+59
+00:03:58,193 --> 00:03:59,730
+Contracts also change.
+
+60
+00:03:59,730 --> 00:04:05,389
+Here a producer proposes version 2.0.0:
+the order date column becomes ordered at,
+
+61
+00:04:05,389 --> 00:04:10,071
+with a timestamp type, and a new
+optional currency column is added.
+
+62
+00:04:10,071 --> 00:04:12,027
+The diff shows exactly that.
+
+63
+00:04:12,027 --> 00:04:15,241
+Is this safe for the people who read the data?
+
+64
+00:04:15,241 --> 00:04:20,970
+The breaking command compares the two
+contracts from the consumer's point of view.
+
+65
+00:04:20,970 --> 00:04:24,254
+It reports 1 error and
+3 informational changes.
+
+66
+00:04:24,254 --> 00:04:29,774
+The error is the removed order date
+column: any query that uses it would break.
+
+67
+00:04:29,774 --> 00:04:35,363
+Adding currency, adding ordered at, and
+the version bump are informational only.
+
+68
+00:04:35,363 --> 00:04:40,743
+A check like this can run in continuous
+integration, before the change ships.
+
+69
+00:04:42,260 --> 00:04:46,575
+Finally, the contract is also
+a source for other artifacts.
+
+70
+00:04:46,575 --> 00:04:51,183
+Exporting to SQL with the postgres
+dialect gives a create table
+
+71
+00:04:51,183 --> 00:04:54,547
+statement with the five columns, all not null.
+
+72
+00:04:54,547 --> 00:04:58,351
+Notice that order date
+became a text column, because
+
+73
+00:04:58,351 --> 00:05:01,276
+the import read it from the CSV as text.
+
+74
+00:05:01,276 --> 00:05:06,323
+That is something to fix in the
+contract before using this statement.
+
+75
+00:05:06,323 --> 00:05:10,930
+The same contract also exports
+to an HTML page: a readable view
+
+76
+00:05:10,930 --> 00:05:15,319
+of the fundamentals, the schema
+with its quality checks, the
+
+77
+00:05:15,319 --> 00:05:18,610
+server, and the owning team, sales analytics.
+
+78
+00:05:20,127 --> 00:05:22,331
+So, what did we see in this run?
+
+79
+00:05:22,331 --> 00:05:25,707
+Data contract C L I wrote
+a first contract from a
+
+80
+00:05:25,707 --> 00:05:28,324
+CSV file, and we tightened it by hand.
+
+81
+00:05:28,324 --> 00:05:31,355
+On the clean delivery, all 15 checks passed.
+
+82
+00:05:31,355 --> 00:05:35,350
+On the bad delivery, the 4
+planted problems gave 4 errors,
+
+83
+00:05:35,350 --> 00:05:38,381
+in order id, customer id, status and amount.
+
+84
+00:05:38,381 --> 00:05:41,825
+And comparing two versions
+of the contract found 1
+
+85
+00:05:41,825 --> 00:05:45,132
+breaking change for
+consumers: a renamed column.
+
+86
+00:05:45,132 --> 00:05:50,849
+The commands, the outputs and their hashes
+are in the evidence bundle linked below.
+
+87
+00:05:50,849 --> 00:05:55,602
+The project is open source, and the
+link to it is in the description.
+
